@@ -1,0 +1,26 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#FFD166;
+  --muted:#9CA3AF;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,'Segoe UI',Roboto,Arial;color:white;background:var(--bg);}
+.stage{min-height:100vh;display:grid;place-items:center;padding:40px;background:linear-gradient(180deg,#071021 0%, #07142a 60%);overflow:hidden;position:relative;}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.heart{position:absolute;left:50%;top:50%;width:36px;height:32px;transform-origin:center;opacity:.9;will-change:transform,opacity;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));}
+.heart:before,.heart:after{content:"";position:absolute;width:100%;height:100%;background:radial-gradient(circle at 30% 25%, #fff8, #fff0 30%),linear-gradient(180deg,#ff9 0%,#ff5 60%);border-radius:50% 50% 0 0;transform-origin:center;}
+.heart:before{transform:rotate(-45deg);left:0}
+.heart:after{transform:rotate(45deg);right:0}
+.card{position:relative;z-index:2;display:flex;gap:28px;align-items:center;padding:28px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(2,6,23,.7);max-width:980px;width:100%;}
+.photo{width:220px;height:220px;border-radius:16px;flex:0 0 220px;overflow:hidden;border:4px solid rgba(255,255,255,0.06);display:grid;place-items:center;background:linear-gradient(180deg,#081428,#071127);}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.content{flex:1}
+.title{font-size:clamp(26px,5vw,40px);line-height:1.02;margin:0 0 6px 0;font-weight:700;color:var(--accent);text-shadow:0 6px 16px rgba(255,177,75,.12),0 2px 0 rgba(0,0,0,.6);}
+.glow{display:inline-block;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(255,209,102,.06),rgba(255,255,255,0));backdrop-filter:blur(2px);box-shadow:0 6px 18px rgba(255,166,66,.12),0 1px 0 rgba(255,255,255,.02) inset;}
+.subtitle{color:var(--muted);margin:0 0 18px 0;font-size:15px}
+.message{font-size:16px;line-height:1.45;color:#e6eefb}
+.actions{display:flex;gap:10px;margin-top:18px}
+.btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;background:linear-gradient(90deg,var(--accent),#ffb26a);color:#07202a;font-weight:600}
+.credits{margin-top:12px;font-size:12px;color:rgba(255,255,255,.35)}
+@media (max-width:720px){.card{flex-direction:column;gap:18px;padding:20px}.photo{width:160px;height:160px;flex:0 0 160px}}
